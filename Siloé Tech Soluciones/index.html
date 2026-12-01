@@ -1,2 +1,753 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-behavior:smooth}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Siloé Tech Soluciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Servicio técnico de computadores en Siloé, Comuna 20 de Cali. Precio de barrio, garantía por escrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: página de una columna con bandas a lo ancho; contenido en un contenedor de 1180px. Estética de la campaña: carbón + ámbar. */
+:root{
+  --carbon:#141417; --carbon2:#1C1C21; --card:#222228; --line:#34343B;
+  --amber:#FF6B00; --amber-l:#FFB27A; --bone:#F4EFE8; --muted:#B8B2A9; --dim:#8E8880;
+  --ok:#7FD69A;
+  --display:'Oswald','Arial Narrow',Arial,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--carbon);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--carbon)}
+a{color:var(--amber-l)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:88px}
+.band{background:var(--carbon2)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:.2px}
+h2{font-size:clamp(34px,5vw,56px);font-weight:600}
+h3{font-size:24px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:64ch;margin:18px 0 0}
+.hl{color:var(--amber)}
+.sec-head{margin-bottom:44px}
+.src{font-size:13px;color:var(--dim);margin-top:18px}
+:focus-visible{outline:3px solid var(--amber-l);outline-offset:3px;border-radius:6px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;padding:14px 22px;border-radius:12px;border:2px solid var(--amber);text-decoration:none;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn.primary{background:var(--amber);color:var(--carbon)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--amber)}
+
+/* Aviso */
+.notice{background:var(--amber);color:var(--carbon);font-size:14px;font-weight:600;text-align:center;padding-block:9px}
+.notice .wrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* Navegación */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(20,20,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone)}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo b{font-family:var(--display);font-size:21px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav-links a:hover{color:var(--bone)}
+.nav .btn{padding:10px 16px;font-size:14px}
+@media (max-width:900px){.nav-links a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding-block:64px 80px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(48px,8.4vw,104px);font-weight:700;line-height:.98}
+.slogan{display:inline-block;margin-top:26px;background:var(--amber);color:var(--carbon);font-weight:700;font-size:clamp(17px,2.2vw,22px);padding:10px 18px;border-radius:10px}
+.hero .lead{margin-top:24px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-img{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);max-height:620px;aspect-ratio:9/13;max-width:100%}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img figcaption{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(20,20,23,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--muted)}
+.hero-img figcaption b{color:var(--bone)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.strip div{padding:22px 18px 0 0}
+.strip .n{font-family:var(--display);font-size:clamp(34px,4.6vw,52px);font-weight:600;color:var(--amber);line-height:1}
+.strip .l{font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-img{max-height:420px;aspect-ratio:16/12}.strip{grid-template-columns:repeat(2,1fr);row-gap:8px}}
+
+/* Cifras grandes */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stat{border-top:3px solid var(--amber);padding-top:20px}
+.stat .n{font-family:var(--display);font-size:clamp(46px,6vw,76px);font-weight:600;color:var(--amber);line-height:1}
+.stat .l{font-size:17px;margin-top:10px}
+.stat .s{font-size:14px;color:var(--muted);margin-top:4px}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:820px){.stats,.stats.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.stats,.stats.four{grid-template-columns:1fr}}
+.problem{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:19px;max-width:880px}
+.problem b{color:var(--amber)}
+
+/* Modelo */
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+.duo .plus{font-family:var(--display);font-size:64px;color:var(--amber);align-self:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.panel.hot{border-color:var(--amber)}
+.panel h3{font-size:28px;margin-top:14px}
+.panel p{color:var(--muted);margin:10px 0 0}
+.panel .q{font-family:var(--display);font-size:24px;color:var(--amber);margin-top:12px}
+.ico{width:40px;height:40px;color:var(--amber)}
+@media (max-width:820px){.duo{grid-template-columns:1fr}.duo .plus{justify-self:center;font-size:44px;line-height:1}}
+.promises{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+.promise{border:1px solid var(--line);border-radius:16px;padding:20px}
+.promise h4{font-family:var(--display);text-transform:uppercase;font-size:19px;font-weight:600;margin:12px 0 0;line-height:1.15}
+.promise p{font-size:15px;color:var(--muted);margin:8px 0 0}
+@media (max-width:1000px){.promises{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.promises{grid-template-columns:1fr}}
+
+/* Servicios */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;min-width:0}
+.svc.star{border-color:var(--amber);background:linear-gradient(180deg,#2A1D12, var(--card) 55%)}
+.svc .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--carbon);background:var(--amber);border-radius:20px;padding:4px 10px;margin-bottom:12px}
+.svc h3{font-size:22px}
+.svc .price{font-family:var(--display);font-size:40px;font-weight:600;color:var(--amber);margin-top:8px;line-height:1.05}
+.svc .price small{font-size:18px;color:var(--muted);font-weight:400}
+.svc p{font-size:15px;color:var(--muted);margin:10px 0 0}
+.svc .meta{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.meter{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--amber)}
+@media (max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.services{grid-template-columns:1fr}}
+
+/* Cotizador */
+.quote{margin-top:44px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.quote h3{font-size:28px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.opt:hover{border-color:var(--amber)}
+.opt input{width:20px;height:20px;accent-color:var(--amber);flex:none}
+.opt span{flex:1}
+.opt em{font-style:normal;font-family:var(--display);font-size:19px;color:var(--amber-l);font-variant-numeric:tabular-nums}
+.result{background:var(--carbon);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.result .tot{font-family:var(--display);font-size:56px;font-weight:600;color:var(--amber);line-height:1;font-variant-numeric:tabular-nums}
+.result ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.result .note{font-size:13px;color:var(--dim)}
+@media (max-width:820px){.quote{grid-template-columns:1fr}}
+
+/* Zombis + taller */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.split>*,.duo>*,.contact>*,.budget>*,.pitch>*{min-width:0}
+.flow b{overflow-wrap:anywhere}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.flow div{background:var(--carbon);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--muted)}
+.flow b{display:block;font-family:var(--display);text-transform:uppercase;color:var(--bone);font-size:16px;font-weight:600;margin-bottom:4px}
+@media (max-width:520px){.flow{grid-template-columns:repeat(2,1fr)}}
+.mini{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.mini div .n{font-family:var(--display);font-size:38px;color:var(--amber);font-weight:600;line-height:1}
+.mini div .l{font-size:13px;color:var(--muted);max-width:18ch}
+
+/* Datos */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi .n{font-family:var(--display);font-size:34px;font-weight:600;color:var(--bone);line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.explorer{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:500;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer}
+.chip:hover{color:var(--bone);border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--carbon);font-weight:700}
+.ctl-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.chart-title{font-family:var(--display);text-transform:uppercase;font-size:26px;font-weight:600;margin:28px 0 4px}
+.chart-sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) 1fr 76px;gap:14px;align-items:center;font-size:15px}
+.bar .t{height:28px;background:var(--carbon);border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--amber);border-radius:7px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar.top .t i{background:var(--amber)}
+.bar:not(.top) .t i{background:#C96A2B}
+.bar .v{font-family:var(--display);font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar{grid-template-columns:1fr 64px}.bar .t{grid-column:1 / -1;grid-row:2}.bar .lab{grid-column:1}}
+.insight{margin-top:22px;border-left:3px solid var(--amber);padding:4px 0 4px 16px;color:var(--bone);font-size:16px}
+.patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.pat{border:1px solid var(--line);border-radius:16px;padding:20px}
+.pat .k{font-family:var(--display);font-size:15px;color:var(--amber);font-weight:600;letter-spacing:1px}
+.pat p{margin:8px 0 0;font-size:15px}
+.pat .d{color:var(--muted);font-size:14px;margin-top:10px}
+@media (max-width:900px){.patterns{grid-template-columns:1fr}}
+.table-box{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;min-width:0}
+.table-scroll{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);background:var(--carbon);position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+tr:hover td{background:#26262d}
+.yes{color:var(--amber-l);font-weight:700}
+select,input[type=search]{font:inherit;font-size:14px;color:var(--bone);background:var(--carbon);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.tbl-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tbl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.voice{background:var(--carbon);border:1px solid var(--line);border-radius:16px;padding:20px;font-size:17px}
+.voice span{display:block;font-size:13px;color:var(--dim);margin-top:10px}
+@media (max-width:820px){.voices{grid-template-columns:1fr}}
+
+/* Pitch */
+.pitch{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.pitch-img{border-radius:22px;overflow:hidden;border:1px solid var(--line);position:sticky;top:96px}
+.pitch-img img{display:block;width:100%;height:auto}
+.slides{display:grid;gap:16px}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.slide .no{font-family:var(--display);font-size:14px;color:var(--amber);letter-spacing:2px}
+.slide h3{font-size:26px;margin-top:8px}
+.slide ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.slide li{margin:5px 0}
+.slide li b{color:var(--bone)}
+blockquote{margin:0;font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.2;color:var(--bone);border-left:4px solid var(--amber);padding-left:20px}
+@media (max-width:900px){.pitch{grid-template-columns:1fr}.pitch-img{position:static;max-height:380px}.pitch-img img{height:380px;object-fit:cover}}
+
+/* Campaña */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.phase .w{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--amber)}
+.phase h3{font-size:22px;margin-top:6px}
+.phase p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.phase .goal{margin-top:auto;padding-top:14px;font-size:15px;color:var(--bone);border-top:1px solid var(--line)}
+@media (max-width:900px){.phases{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.phases{grid-template-columns:1fr}}
+.budget{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:900px){.budget{grid-template-columns:1fr}}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.seg{border:1px solid var(--line);border-radius:18px;padding:22px}
+.seg .n{font-size:13px;color:var(--dim)}
+.seg .m{font-family:var(--display);font-size:21px;color:var(--amber);margin:12px 0;line-height:1.2}
+.seg dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.seg dt{color:var(--dim)}
+.seg dd{margin:0;color:var(--bone)}
+@media (max-width:900px){.segs{grid-template-columns:1fr}}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:1fr;gap:24px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.ccard .k{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.ccard .v{font-family:var(--display);font-size:24px;margin-top:6px;word-break:break-word;user-select:all}
+.ccard .h{font-size:13px;color:var(--muted);margin-top:4px}
+.copy{margin-top:10px;font:inherit;font-size:13px;font-weight:700;color:var(--amber-l);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.copy:hover{border-color:var(--amber)}
+.form{margin-top:14px;grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.form input,.form select,.form textarea{font:inherit;font-size:15px;color:var(--bone);background:var(--carbon);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.form textarea{min-height:80px;resize:vertical}
+.out{display:none;background:var(--carbon);border:1px dashed var(--amber);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap}
+.out.show{display:block}
+@media (max-width:820px){.contact{grid-template-columns:1fr}.cards,.form .row{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:36px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--bone)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--bone);color:var(--carbon);font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;transition:all .25s;pointer-events:none;z-index:70}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.hero h1,.hero .slogan,.hero .lead,.hero .cta-row{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .slogan{animation-delay:.12s}.hero .lead{animation-delay:.2s}.hero .cta-row{animation-delay:.28s}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 2.2 3.7-.2 1 3.6 3 2.2-1.3 3.4 1.3 3.5-3 2.1-1 3.6-3.7-.2L12 24l-3-2.2-3.7.2-1-3.6-3-2.1 1.3-3.5L1.3 9.4l3-2.2 1-3.6 3.7.2zM8 12l3 3 5-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+</svg>
+
+<div class="notice" role="note"><div class="wrap"><span>Proyecto en desarrollo.</span><span>Teléfono, correo y dirección son datos de ejemplo.</span></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Siloé Tech, inicio">
+      <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#FF6B00"/><path d="M6 25 C11 23 13 17 18 14 C22 12 25 9 28 8 L28 25 Z" fill="#141417"/><rect x="11" y="19" width="3" height="3" fill="#FF6B00"/><rect x="17" y="15" width="3" height="3" fill="#FF6B00"/><rect x="22" y="12" width="3" height="3" fill="#FF6B00"/></svg>
+      <b>Siloé Tech</b>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#datos">Los datos</a>
+      <a href="#pitch">Pitch</a>
+      <a href="#campana">Campaña</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn primary" href="#contacto">Pide tu diagnóstico</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Servicio técnico de computadores · Comuna 20, Siloé, Cali</p>
+        <h1>Tu equipo como nuevo, <span class="hl">aquí en el barrio</span></h1>
+        <span class="slogan">Precio de barrio, garantía por escrito</span>
+        <p class="lead">Reparamos, aceleramos y cuidamos tu computador en el local de Siloé o en tu casa, sin costo de traslado. Te explicamos todo sin enredos y te dejamos 3 meses de garantía firmada.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#contacto">Diagnóstico sin compromiso · $25.000</a>
+          <a class="btn ghost" href="#servicios">Ver servicios y precios</a>
+        </div>
+      </div>
+      <figure class="hero-img" style="margin:0">
+        <img src="hero.jpg" alt="Ilustración de la ladera de Siloé de noche con casas iluminadas en naranja y un portátil con circuitos ámbar en primer plano" width="900" height="1300">
+        <figcaption><b>«Somos Siloé:</b> marcamos la diferencia con tecnología que resuelve.»</figcaption>
+      </figure>
+    </div>
+    <div class="strip" aria-label="Cifras clave">
+      <div><div class="n">3 meses</div><div class="l">de garantía por escrito</div></div>
+      <div><div class="n">$0</div><div class="l">de traslado a domicilio</div></div>
+      <div><div class="n">24 h</div><div class="l">servicio exprés del Plan Emprendedor</div></div>
+      <div><div class="n">$10.000</div><div class="l">de descuento por traer un vecino</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TERRITORIO -->
+<section class="band" id="territorio">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">El territorio</p>
+      <h2>Siloé: talento sin soporte técnico cercano</h2>
+      <p class="lead">La Comuna 20 de Cali tiene 12 barrios y 3 urbanizaciones en la ladera. Aquí el computador es para estudiar, trabajar y rebuscarse.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">~95.000</div><div class="l">habitantes en la Comuna 20</div></div>
+      <div class="stat"><div class="n">90%</div><div class="l">vive en estratos 1 y 2</div></div>
+      <div class="stat"><div class="n">32%</div><div class="l">de desempleo juvenil</div></div>
+    </div>
+    <div class="stats four" style="margin-top:36px">
+      <div class="stat"><div class="n">64%</div><div class="l">tiene el equipo lento</div><div class="s">85%–95% en equipos de más de 3 años</div></div>
+      <div class="stat"><div class="n">37%</div><div class="l">nunca le ha hecho mantenimiento</div></div>
+      <div class="stat"><div class="n">19%</div><div class="l">no tiene computador propio</div><div class="s">68% de ellos quiere uno reacondicionado</div></div>
+      <div class="stat"><div class="n">3,2/5</div><div class="l">satisfacción con el técnico del barrio</div><div class="s">2,9/5 con familiares o amigos</div></div>
+    </div>
+    <p class="problem"><b>El problema:</b> salir de Siloé cuesta tiempo y dinero; quedarse implica reparar sin garantía.</p>
+    <p class="src">Fuentes: Alcaldía de Cali (2022); UNAL, Mora et al. (2017); encuesta sintética educativa (n=100, nov. 2026).</p>
+  </div>
+</section>
+
+<!-- MODELO -->
+<section id="modelo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Un modelo híbrido, circular y con garantía</h2>
+    </div>
+    <div class="duo">
+      <div class="panel"><svg class="ico"><use href="#i-tool"/></svg><h3>Local en Siloé</h3><p>Llegas, preguntas y ves tu equipo. Un punto físico en el barrio, con cara y nombre, al que puedes volver.</p></div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="panel hot"><svg class="ico"><use href="#i-home"/></svg><h3>A domicilio, sin costo de traslado</h3><p class="q">«Nosotros llegamos por ti»</p><p>Ahorras tiempo: no cargas el equipo por la loma ni pierdes el día de trabajo.</p></div>
+    </div>
+    <div class="promises">
+      <div class="promise"><svg class="ico"><use href="#i-check"/></svg><h4>Garantía de 3 meses</h4><p>Por escrito y firmada.</p></div>
+      <div class="promise"><svg class="ico"><use href="#i-doc"/></svg><h4>Orden de servicio</h4><p>Queda registrado qué recibimos, qué se hace y cuánto vale.</p></div>
+      <div class="promise"><svg class="ico"><use href="#i-chat"/></svg><h4>Explicación clara</h4><p>Sin enredos ni palabras técnicas.</p></div>
+      <div class="promise"><svg class="ico"><use href="#i-cam"/></svg><h4>«Así quedó»</h4><p>Fotos del antes y el después de tu equipo.</p></div>
+      <div class="promise"><svg class="ico"><use href="#i-users"/></svg><h4>«Trae un vecino»</h4><p>$10.000 de descuento para ti y para el vecino nuevo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Servicios y precios de lanzamiento</p>
+      <h2>Todo por debajo de $100.000</h2>
+      <p class="lead">Precios pensados para el barrio: el 69% de los vecinos pagaría entre $60.000 y $150.000. Lo más costoso se paga en cuotas. La barra de cada servicio muestra qué porcentaje de encuestados pagaría ese precio.</p>
+    </div>
+    <div class="services" id="svc-grid"></div>
+    <div class="quote" id="cotiza">
+      <div>
+        <p class="eyebrow">Cotizador</p>
+        <h3>Calcula tu servicio</h3>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="ctl-label">Total estimado</div>
+        <div class="tot" id="tot">$0</div>
+        <ul id="tot-notes"></ul>
+        <button class="btn primary" id="copy-quote" type="button" style="align-self:flex-start">Copiar cotización</button>
+        <p class="note">Precio estimado de lanzamiento. Paga en efectivo, Nequi o Daviplata. Garantía de 3 meses por escrito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZOMBIS + TALLER -->
+<section id="comunidad">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Tecnología circular y comunidad</p>
+      <h2>Más que reparar</h2>
+    </div>
+    <div class="split">
+      <div class="panel hot">
+        <p class="eyebrow" style="margin:0">Línea reacondicionada</p>
+        <h3>«PCs Zombis»: tu primer computador</h3>
+        <p>Equipos que parecían muertos vuelven a la vida para quien todavía no tiene uno. Reacondicionamiento económico, con garantía y en cuotas.</p>
+        <div class="flow">
+          <div><b>Rescatamos</b>equipos inservibles</div>
+          <div><b>Reutilizamos</b>sus piezas buenas</div>
+          <div><b>Reacondicionamos</b>con garantía</div>
+          <div><b>Entregamos</b>en cuotas y en donación</div>
+        </div>
+        <div class="mini">
+          <div><div class="n">19%</div><div class="l">no tiene computador propio</div></div>
+          <div><div class="n">68%</div><div class="l">de ellos quiere uno reacondicionado</div></div>
+          <div><div class="n">5</div><div class="l">hogares accederán en 8 semanas</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow" style="margin:0">Taller gratuito</p>
+        <h3>«Cuida tu compu»</h3>
+        <p>Dos horas para aprender limpieza básica, cómo evitar virus y cómo liberar espacio. Lo hacemos con colegios y la JAC: uno en la semana 3 y otro en la semana 6 de la campaña.</p>
+        <p style="color:var(--bone);margin-top:16px">Quien asiste se lleva un <b class="hl">cupón de 20% en «Equipo rápido»</b>.</p>
+        <div class="mini">
+          <div><div class="n">$0</div><div class="l">costo para el asistente</div></div>
+          <div><div class="n">55%</div><div class="l">de jóvenes de 18 a 25 años quiere aprender</div></div>
+          <div><div class="n">2</div><div class="l">talleres gratis en 8 semanas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATOS -->
+<section class="band" id="datos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Decisiones basadas en datos</p>
+      <h2>Lo que nos dijeron 100 vecinos</h2>
+      <p class="lead">Cada servicio y cada precio sale de nuestra encuesta «Cuidamos tu herramienta de trabajo: Diagnóstico». Explora las respuestas: filtra por edad y cambia de pregunta.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">$102.500</div><div class="l">monto máximo mediano que pagarían</div></div>
+      <div class="kpi"><div class="n">69%</div><div class="l">pagaría entre $60.000 y $150.000</div></div>
+      <div class="kpi"><div class="n">41%</div><div class="l">quiere diagnóstico antes de decidir</div></div>
+      <div class="kpi"><div class="n">52%</div><div class="l">prefiere pagar con Nequi o Daviplata</div></div>
+      <div class="kpi"><div class="n">36%</div><div class="l">elige técnico principalmente por precio</div></div>
+      <div class="kpi"><div class="n">3,4/5</div><div class="l">urgencia de quienes trabajan con el equipo</div></div>
+      <div class="kpi"><div class="n">$65.794</div><div class="l">gasto promedio en la última reparación</div></div>
+      <div class="kpi"><div class="n">0,73</div><div class="l">correlación entre ingreso y disposición a pagar</div></div>
+    </div>
+
+    <div class="explorer">
+      <div class="controls">
+        <div>
+          <div class="ctl-label">Pregunta</div>
+          <div class="chips" id="q-chips" role="group" aria-label="Pregunta"></div>
+        </div>
+        <div>
+          <div class="ctl-label">Segmento</div>
+          <div class="chips" id="s-chips" role="group" aria-label="Segmento"></div>
+        </div>
+      </div>
+      <p class="chart-title" id="c-title"></p>
+      <p class="chart-sub" id="c-sub"></p>
+      <div class="bars" id="c-bars"></div>
+      <p class="insight" id="c-ins"></p>
+    </div>
+
+    <div class="patterns">
+      <div class="pat"><div class="k">PATRÓN 1</div><p>A mayor antigüedad, más lentitud: de 14% en equipos de menos de 1 año a 95% en los de más de 5.</p><div class="d">Decisión: cambio a disco sólido + formateo como servicio estrella.</div></div>
+      <div class="pat"><div class="k">PATRÓN 3</div><p>Quien nunca hizo mantenimiento reporta 40% de calentamiento; con mantenimiento reciente, 10%.</p><div class="d">Decisión: mantenimiento preventivo «Equipo fresco» y recordatorios.</div></div>
+      <div class="pat"><div class="k">PATRÓN 4</div><p>La batería solo falla en portátiles y empeora con la edad: 90% en los de más de 5 años.</p><div class="d">Decisión: venta e instalación de baterías y cargadores.</div></div>
+      <div class="pat"><div class="k">PATRÓN 6</div><p>El técnico del barrio es la competencia (3,2/5). Hacerlo uno mismo (2,5) o con un familiar (2,9) sale peor.</p><div class="d">Decisión: garantía por escrito y explicación de lo que se hizo.</div></div>
+      <div class="pat"><div class="k">PATRÓN 7</div><p>La urgencia sube cuando el equipo es para trabajar (3,4/5) y baja en ocio (2,4/5).</p><div class="d">Decisión: «Plan Emprendedor» con servicio exprés en 24 horas.</div></div>
+      <div class="pat"><div class="k">PATRÓN 12</div><p>El género casi no cambia la disposición a pagar: la diferencia la explican el ingreso y la ocupación.</p><div class="d">Lección: no sacar conclusiones sin evidencia.</div></div>
+    </div>
+
+    <div class="table-box">
+      <div class="controls">
+        <div>
+          <h3>Las 100 respuestas</h3>
+          <p class="chart-sub" style="margin:6px 0 0">Datos simulados con fines educativos. No incluimos nombres ni correos.</p>
+        </div>
+        <div class="tbl-ctl">
+          <label class="sr" for="f-barrio" style="position:absolute;left:-9999px">Barrio</label>
+          <select id="f-barrio"><option value="">Todos los barrios</option></select>
+          <label for="f-q" style="position:absolute;left:-9999px">Buscar</label>
+          <input id="f-q" type="search" placeholder="Buscar comentario, equipo…">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Edad</th><th>Barrio</th><th>Equipo</th><th>Antigüedad</th><th>¿Lento?</th><th>Pagaría hasta</th><th>Pago</th><th>Comentario</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="9">Cargando respuestas…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="tbl-foot"><span id="t-count"></span><button class="btn ghost" id="t-more" type="button">Ver 10 más</button></div>
+    </div>
+
+    <div class="voices">
+      <div class="voice">«Me interesa que me den garantía por escrito.»<span>Respuesta R004 · Belén</span></div>
+      <div class="voice">«Llevo las cuentas del negocio ahí, no puedo quedarme sin él.»<span>Respuesta R006 · Belisario Caicedo</span></div>
+      <div class="voice">«Si vendieran equipos reacondicionados con garantía y en cuotas, compraría uno.»<span>Respuesta R005 · Urb. Venezuela - Cañaveralejo</span></div>
+    </div>
+    <p class="src">Fuente: Dataset de diagnóstico de equipos, Comuna 20 (100 respuestas simuladas, encuesta sintética educativa, noviembre de 2026). Las proporciones se inspiran en datos reales de Alcaldía de Cali y UNAL, pero no son resultados de una encuesta real.</p>
+  </div>
+</section>
+
+<!-- PITCH -->
+<section id="pitch">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Nuestro pitch</p>
+      <h2>Tecnología con datos, hecha en Siloé</h2>
+    </div>
+    <div class="pitch">
+      <figure class="pitch-img" style="margin:0"><img src="kit.jpg" alt="Kit de herramientas de reparación, celular con chat de WhatsApp, tarjeta con código QR y disco sólido, en tonos ámbar sobre negro" width="779" height="1300" loading="lazy"></figure>
+      <div class="slides">
+        <div class="slide">
+          <div class="no">01 · DIAGNÓSTICO TERRITORIAL</div>
+          <h3>Siloé: talento sin soporte técnico cercano</h3>
+          <ul>
+            <li><b>~95.000 habitantes</b>, 90% en estratos 1 y 2, y <b>32%</b> de desempleo juvenil.</li>
+            <li>Satisfacción con los técnicos actuales: <b>3,2/5</b>.</li>
+            <li><b>64%</b> de equipos lentos, <b>37%</b> sin mantenimiento, <b>19%</b> sin PC propio.</li>
+          </ul>
+        </div>
+        <div class="slide">
+          <div class="no">02 · PROPUESTA OPERATIVA</div>
+          <h3>Modelo híbrido, circular y con garantía</h3>
+          <ul>
+            <li><b>Modelo híbrido:</b> local en Siloé y domicilio sin traslado.</li>
+            <li><b>«Equipo rápido» + membresía:</b> SSD y optimización ($65.000–$90.000), garantía de 3 meses.</li>
+            <li><b>«PCs Zombis»:</b> reacondicionamiento económico y donación con piezas reutilizadas.</li>
+            <li><b>Operación digital:</b> dashboard en Excel, citas por WhatsApp Business y pagos con Nequi o QR.</li>
+            <li><b>85%–95%</b> de lentitud en PCs de más de 3 años → <b>69%</b> dispuesto a pagar $60.000–$150.000.</li>
+          </ul>
+        </div>
+        <div class="slide">
+          <div class="no">03 · IMPACTO EN 8 SEMANAS</div>
+          <h3>Cómo lo resolvemos con tecnología</h3>
+          <ul>
+            <li><b>Financiero:</b> relación 4 a 1. 60 servicios a ~$80.000 promedio + ingresos del Plan Emprendedor.</li>
+            <li><b>Social:</b> 60 hogares con PC funcional; <b>$86.000 de ahorro por servicio</b> (55% menos que fuera de Siloé); 5 hogares sin PC acceden a «PCs Zombis»; 2 talleres gratis para jóvenes de 18 a 25 años; satisfacción de 3,2 a 4,3/5.</li>
+            <li><b>Tecnología:</b> formulario digital + dashboard en Excel con 19 gráficas automatizadas de fallas y precios; agendamiento por WhatsApp Business, cobros por Nequi o QR y garantía escrita.</li>
+          </ul>
+        </div>
+        <blockquote>«Somos Siloé: marcamos la diferencia con tecnología que resuelve.»</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAÑA -->
+<section class="band" id="campana">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Campaña · 8 semanas</p>
+      <h2>«Tu equipo como nuevo, aquí en el barrio»</h2>
+    </div>
+    <div class="phases">
+      <div class="phase"><div class="w">SEMANAS 1–2</div><h3>Expectativa</h3><p>Abrimos WhatsApp Business y redes; volantes en el MIO Cable; reels «¿Tu compu se demora?».</p><div class="goal">300 personas alcanzadas en redes y 30 contactos por WhatsApp</div></div>
+      <div class="phase"><div class="w">SEMANAS 3–4</div><h3>Lanzamiento</h3><p>Taller gratuito; promoción de diagnóstico y «Equipo rápido»; arranca «Trae un vecino».</p><div class="goal">40 diagnósticos y 25 servicios</div></div>
+      <div class="phase"><div class="w">SEMANAS 5–6</div><h3>Conversión</h3><p>Testimonios del antes y después; lanzamiento del Plan Emprendedor; segundo taller.</p><div class="goal">10 suscripciones al Plan Emprendedor</div></div>
+      <div class="phase"><div class="w">SEMANAS 7–8</div><h3>Fidelización</h3><p>Encuesta de satisfacción; preventa de reacondicionados en cuotas; recordatorio de mantenimiento.</p><div class="goal">Satisfacción de 4,3 o más y 5 reacondicionados vendidos</div></div>
+    </div>
+    <div class="budget">
+      <div>
+        <p class="chart-title" style="margin-top:0">Presupuesto: $1.200.000</p>
+        <p class="chart-sub">Inversión de marketing por canal (COP)</p>
+        <div class="bars" id="b-bars"></div>
+      </div>
+      <div>
+        <p class="chart-title" style="margin-top:0">Metas a 8 semanas</p>
+        <p class="chart-sub">Supuestos editables</p>
+        <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+          <div class="kpi"><div class="n">60</div><div class="l">equipos atendidos (ticket ~$80.000)</div></div>
+          <div class="kpi"><div class="n">3,2 → 4,3</div><div class="l">satisfacción promedio (de 5)</div></div>
+          <div class="kpi"><div class="n">25%</div><div class="l">de clientes por referidos</div></div>
+          <div class="kpi"><div class="n">10</div><div class="l">suscriptores del Plan Emprendedor</div></div>
+          <div class="kpi"><div class="n">$4.800.000</div><div class="l">ingresos estimados</div></div>
+          <div class="kpi"><div class="n">4,0x</div><div class="l">retorno sobre el marketing (4:1)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="segs">
+      <div class="seg"><h3>Jóvenes</h3><div class="n">Menores de 26 · 30 encuestados</div><div class="m">«Tu compu lenta no es para siempre.»</div><dl><dt>Canal</dt><dd>WhatsApp, casi empatado con IG/TikTok</dd><dt>Pago</dt><dd>Nequi o Daviplata</dd><dt>Oferta</dt><dd>Taller gratis + «Equipo rápido»</dd><dt>Tono</dt><dd>Cercano, con humor, videos cortos</dd></dl></div>
+      <div class="seg"><h3>Adultos</h3><div class="n">26 a 50 años · 50 encuestados</div><div class="m">«Tu negocio no puede esperar: lo arreglamos en 24 horas.»</div><dl><dt>Canal</dt><dd>WhatsApp y Facebook</dd><dt>Pago</dt><dd>Nequi o Daviplata</dd><dt>Oferta</dt><dd>«Plan Emprendedor» + 24 horas</dd><dt>Tono</dt><dd>Práctico y directo</dd></dl></div>
+      <div class="seg"><h3>Mayores de 50</h3><div class="n">20 encuestados</div><div class="m">«Vamos a su casa, le explicamos todo y le dejamos la garantía por escrito.»</div><dl><dt>Canal</dt><dd>Voz a voz</dd><dt>Pago</dt><dd>Efectivo</dd><dt>Oferta</dt><dd>«Equipo fresco» a domicilio</dd><dt>Tono</dt><dd>Respetuoso y claro</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Pide tu diagnóstico</h2>
+      <p class="lead">Escríbenos y te agendamos en el local o en tu casa. Estos datos son de ejemplo mientras el proyecto se formaliza.</p>
+    </div>
+    <div class="contact">
+      <div class="cards">
+        <div class="ccard"><div class="k">Teléfono y WhatsApp</div><div class="v" id="v-tel">000 000 0000</div><div class="h">Dato de ejemplo</div><button class="copy" type="button" data-copy="v-tel">Copiar</button></div>
+        <div class="ccard"><div class="k">Correo</div><div class="v" id="v-mail">siloetech@ejemplo.com</div><div class="h">Dato de ejemplo</div><button class="copy" type="button" data-copy="v-mail">Copiar</button></div>
+        <div class="ccard"><div class="k">Dónde estamos</div><div class="v">Siloé, Comuna 20, Cali</div><div class="h">Dirección del local por confirmar · domicilio en toda la comuna</div></div>
+        <div class="ccard"><div class="k">Pagos</div><div class="v">Efectivo · Nequi · Daviplata</div><div class="h">Reparaciones grandes en cuotas</div></div>
+        <form class="form" id="form" novalidate>
+          <h3 style="font-size:22px">Arma tu mensaje</h3>
+          <div class="row">
+            <label for="f-name">Tu nombre<input id="f-name" type="text" placeholder="Ej.: Gloria" autocomplete="name"></label>
+            <label for="f-barr">Tu barrio<select id="f-barr"></select></label>
+          </div>
+          <div class="row">
+            <label for="f-svc">Servicio<select id="f-svc"></select></label>
+            <label for="f-mod">Modalidad<select id="f-mod"><option>A domicilio</option><option>En el local de Siloé</option></select></label>
+          </div>
+          <label for="f-msg">¿Qué le pasa a tu equipo?<textarea id="f-msg" placeholder="Ej.: se demora mucho en prender y se calienta"></textarea></label>
+          <button class="btn primary" type="submit" style="justify-self:start">Preparar mensaje para WhatsApp</button>
+          <div class="out" id="out" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Siloé Tech Soluciones S.A.S.</b> · Precio de barrio, garantía por escrito.<br>Proyecto de emprendimiento en desarrollo. Datos de encuesta sintética con fines educativos.</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800);}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copiado');}catch(e){toast('Selecciona el texto y cópialo');}}
+
+/* ---------- Servicios ---------- */
+const SVCS=[
+ {id:'diag',name:'«Diagnóstico sin compromiso»',price:25000,pct:100,desc:'Revisamos tu equipo y te decimos qué tiene. Es gratis si apruebas la reparación. El mercado cobra $35.000–$60.000.'},
+ {id:'rapido',name:'«Equipo rápido»',price:70000,pct:78,star:true,tag:'Servicio estrella',desc:'Formateo + optimización: reinstalación limpia, controladores y antivirus. Contra la lentitud y los virus.'},
+ {id:'ssd',name:'«Equipo rápido» + disco sólido',price:90000,pct:57,unit:'mano de obra',desc:'Cambio a SSD, optimización y paso de tus archivos. El disco va aparte y se puede pagar en 3 cuotas. Garantía de 3 meses y plan preventivo.'},
+ {id:'fresco',name:'«Equipo fresco»',price:65000,pct:84,desc:'Mantenimiento: limpieza interna, pasta térmica y revisión del ventilador. Contra el calentamiento. Ideal para mayores de 50 y adultos.'},
+ {id:'bat',name:'Batería y cargador',price:30000,pct:97,unit:'instalación',desc:'Instalación según el modelo; el repuesto va aparte. En portátiles de más de 5 años la batería falla en un 90%.'},
+ {id:'rec',name:'Recuperación y copia de archivos',price:50000,pct:95,desc:'Rescatamos tus fotos y documentos y los copiamos en la nube o en un disco externo.'},
+ {id:'plan',name:'«Plan Emprendedor»',price:35000,pct:97,unit:'/mes',monthly:true,desc:'Mantenimiento trimestral, soporte remoto prioritario y servicio exprés en 24 horas. Para quien trabaja con su equipo.'},
+ {id:'zombi',name:'«PCs Zombis»',price:null,desc:'Tu primer computador: equipos reacondicionados con piezas reutilizadas, con garantía y en cuotas.'},
+ {id:'taller',name:'Taller «Cuida tu compu»',price:0,pct:100,desc:'2 horas: limpieza básica, cómo evitar virus y liberar espacio. Cupón de 20% en «Equipo rápido».'}
+];
+const grid=$('#svc-grid');
+SVCS.forEach(s=>{
+  const d=document.createElement('article');d.className='svc'+(s.star?' star':'');
+  const price=s.price===null?'Precio según equipo':(s.price===0?'Gratis':fmt(s.price)+(s.unit?` <small>${s.unit}</small>`:''));
+  d.innerHTML=(s.tag?`<span class="tag">${s.tag}</span>`:'')+`<h3>${s.name}</h3><div class="price">${price}</div><p>${s.desc}</p>`+
+   (s.pct!=null?`<div class="meta"><span class="meter"><i style="width:${s.pct}%"></i></span><span>${s.pct}% lo pagaría</span></div>`:`<div class="meta"><span>En cuotas · con garantía</span></div>`);
+  grid.appendChild(d);
+});
+
+/* ---------- Cotizador ---------- */
+const QOPTS=SVCS.filter(s=>s.price&&s.id!=='diag');
+const opts=$('#opts');
+QOPTS.forEach(s=>{const l=document.createElement('label');l.className='opt';l.innerHTML=`<input type="checkbox" id="q-${s.id}" value="${s.id}"><span>${s.name.replace(/«|»/g,'')}</span><em>${fmt(s.price)}${s.monthly?'/mes':''}</em>`;opts.appendChild(l);});
+const ref=document.createElement('label');ref.className='opt';ref.innerHTML='<input type="checkbox" id="q-ref"><span>Vengo referido por un vecino</span><em>−$10.000</em>';opts.appendChild(ref);
+const cup=document.createElement('label');cup.className='opt';cup.innerHTML='<input type="checkbox" id="q-cup"><span>Tengo cupón del taller (20% en «Equipo rápido»)</span><em>−20%</em>';opts.appendChild(cup);
+function calc(){
+  const sel=QOPTS.filter(s=>$('#q-'+s.id).checked);
+  const once=sel.filter(s=>!s.monthly), mon=sel.filter(s=>s.monthly);
+  let total=once.reduce((a,s)=>a+s.price,0); const notes=[];
+  if($('#q-cup').checked && sel.some(s=>s.id==='rapido')){total-=14000;notes.push('Cupón del taller: −$14.000 en «Equipo rápido».');}
+  if($('#q-ref').checked && total>0){total=Math.max(0,total-10000);notes.push('Descuento «Trae un vecino»: −$10.000.');}
+  if(once.length) notes.push('Diagnóstico ($25.000) gratis porque apruebas la reparación.');
+  else if(!mon.length) notes.push('Sin servicios elegidos: el diagnóstico cuesta $25.000.');
+  if(sel.some(s=>s.id==='ssd')) notes.push('El disco sólido se cobra aparte y se puede pagar en 3 cuotas.');
+  if(sel.some(s=>s.id==='bat')) notes.push('El repuesto de batería o cargador va aparte.');
+  if(mon.length) notes.push('Además: «Plan Emprendedor» $35.000 al mes.');
+  const shown=once.length?total:(mon.length?0:25000);
+  $('#tot').textContent=fmt(shown)+(mon.length&&!once.length?' + $35.000/mes':'');
+  $('#tot-notes').innerHTML=notes.map(n=>`<li>${n}</li>`).join('');
+  calc.text=`Hola, Siloé Tech. Quiero cotizar: ${sel.map(s=>s.name.replace(/«|»/g,'')).join(', ')||'diagnóstico'}. Total estimado: ${$('#tot').textContent}.`;
+}
+opts.addEventListener('change',calc);
+$('#q-rapido').checked=true; calc();
+$('#copy-quote').addEventListener('click',()=>copyText(calc.text));
+
+/* ---------- Presupuesto ---------- */
+const BUD=[['Referidos «Trae un vecino»',350000],['Instagram y TikTok',300000],['WhatsApp Business',150000],['Facebook',150000],['Taller «Cuida tu compu»',150000],['Volantes y carteles MIO Cable',100000]];
+$('#b-bars').innerHTML=BUD.map((b,i)=>`<div class="bar${i===0?' top':''}"><span class="lab">${b[0]}</span><span class="t"><i style="width:${b[1]/350000*100}%"></i></span><span class="v">${fmt(b[1]/1000)}k</span></div>`).join('');
+
+/* ---------- Explorador de datos ---------- */
+const SEGS=[['all','Todos'],['jov','Jóvenes (<26)'],['adu','Adultos (26–50)'],['may','Mayores de 50']];
+const segOf=r=>(r.rango==='Menor de 18'||r.rango==='18 a 25')?'jov':((r.rango==='26 a 35'||r.rango==='36 a 50')?'adu':'may');
+const PN=['Lentitud','Calentamiento o ruido','Batería','Congelamiento o errores','Sin espacio','Virus o publicidad','Daño físico'];
+const short=s=>({'Recomendación de vecinos (voz a voz)':'Voz a voz','Volantes o carteles en el barrio':'Volantes o carteles','Soporte remoto (por videollamada o control remoto)':'Soporte remoto','Que lo recojan y lo devuelvan':'Recogida y entrega','Llevarlo a un local en el barrio':'Local en el barrio','Tienda o centro de servicio fuera del barrio':'Tienda fuera del barrio','Ya tiene más de 5 años conmigo':'Más de 5 años','Tiene entre 3 y 5 años':'3 a 5 años','Tiene entre 1 y 3 años':'1 a 3 años','Lo compré hace menos de 1 año':'Menos de 1 año'}[s]||s);
+function countBy(rows,key,order){const m=new Map();rows.forEach(r=>{const v=r[key];if(v==null||v==='No aplica')return;m.set(v,(m.get(v)||0)+1)});let a=[...m].map(([k,v])=>({k:short(k),v,p:v/rows.filter(r=>r[key]&&r[key]!=='No aplica').length}));if(order)a.sort((x,y)=>order.indexOf(x.k)-order.indexOf(y.k));else a.sort((x,y)=>y.v-x.v);return a;}
+const Q={
+ prob:{label:'Problemas',title:'Problemas reportados',sub:'% de quienes tienen equipo propio',run:rows=>{const w=rows.filter(r=>r.p[0]!=='-');return {n:w.length,items:PN.map((k,i)=>({k,v:w.filter(r=>r.p[i]==='1').length,p:w.filter(r=>r.p[i]==='1').length/w.length})).sort((a,b)=>b.p-a.p),pct:true,ins:'La lentitud es el problema número uno: por eso «Equipo rápido» es el servicio estrella.'}}},
+ antig:{label:'Lentitud por edad del equipo',title:'Lentitud según antigüedad del equipo',sub:'% de equipos lentos en cada grupo',run:rows=>{const ord=['Menos de 1 año','1 a 3 años','3 a 5 años','Más de 5 años'];const w=rows.filter(r=>r.p[0]!=='-');const items=ord.map(o=>{const g=w.filter(r=>short(r.antig)===o);return {k:o,v:g.length,p:g.length?g.filter(r=>r.p[0]==='1').length/g.length:0,lab:`${g.length} equipos`}});return {n:w.length,items,pct:true,keep:true,ins:'Después de 3 años, casi todos los equipos se ponen lentos: la oportunidad para el cambio a disco sólido.'}}},
+ pagar:{label:'Cuánto pagarían',title:'Disposición a pagar por dejar el equipo como nuevo',sub:'Personas por rango de monto máximo',run:rows=>({n:rows.length,items:countBy(rows,'rpago',['Menos de $60.000','$60.000 a $150.000','$150.001 a $300.000']),pct:true,keep:true,ins:'La mayoría está entre $60.000 y $150.000: todos los paquetes de reparación cuestan menos de $100.000.'})},
+ pago:{label:'Medio de pago',title:'Medio de pago preferido',sub:'% de personas',run:rows=>({n:rows.length,items:countBy(rows,'pago'),pct:true,ins:'Recibimos Nequi y Daviplata, y también efectivo para quienes lo prefieren (sobre todo mayores de 50).'})},
+ canal:{label:'Cómo se enteran',title:'Canal por el que se enteran de servicios',sub:'% de personas',run:rows=>({n:rows.length,items:countBy(rows,'canal'),pct:true,ins:'WhatsApp manda en general; el voz a voz pesa más entre los mayores de 50. De ahí «Trae un vecino».'})},
+ modal:{label:'Modalidad',title:'Modalidad de servicio preferida',sub:'% de personas',run:rows=>({n:rows.length,items:countBy(rows,'modal'),pct:true,ins:'Unos quieren el local y otros el domicilio: por eso el modelo es híbrido.'})},
+ factor:{label:'Por qué eligen',title:'Factor decisivo para elegir técnico',sub:'% de personas',run:rows=>({n:rows.length,items:countBy(rows,'factor'),pct:true,ins:'Precio y confianza deciden: precio de barrio y garantía por escrito.'})},
+ sat:{label:'Satisfacción actual',title:'Satisfacción según quién repara hoy',sub:'Promedio de 1 a 5',run:rows=>{const m=new Map();rows.forEach(r=>{if(typeof r.sat!=='number')return;const k=short(r.repara);const o=m.get(k)||{s:0,c:0};o.s+=r.sat;o.c++;m.set(k,o)});const items=[...m].map(([k,o])=>({k,v:o.c,p:o.s/o.c/5,val:(o.s/o.c).toFixed(1).replace('.',','),lab:`${o.c} personas`})).sort((a,b)=>b.p-a.p);return {n:[...m.values()].reduce((a,o)=>a+o.c,0),items,ins:'Nadie deja al vecino del todo contento. Nuestra meta es llegar a 4,3 de 5.'}}}
+};
+let curQ='prob',curS='all',DATA=[];
+function chips(el,list,cur,on){el.innerHTML='';list.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>on(k);el.appendChild(b);});}
+function render(){
+  chips($('#q-chips'),Object.entries(Q).map(([k,q])=>[k,q.label]),curQ,k=>{curQ=k;render()});
+  chips($('#s-chips'),SEGS,curS,k=>{curS=k;render()});
+  if(!DATA.length)return;
+  const rows=curS==='all'?DATA:DATA.filter(r=>segOf(r)===curS);
+  const q=Q[curQ], r=q.run(rows);
+  $('#c-title').textContent=q.title;
+  $('#c-sub').textContent=`${q.sub} · ${SEGS.find(s=>s[0]===curS)[1]} · n=${r.n}`;
+  const max=Math.max(...r.items.map(i=>i.p),0.0001);
+  const topP=max;
+  $('#c-bars').innerHTML=r.items.map(i=>`<div class="bar${i.p===topP?' top':''}"><span class="lab">${i.k}${i.lab?` <span style="color:var(--dim);font-size:13px">· ${i.lab}</span>`:''}</span><span class="t"><i style="width:${(r.keep||curQ==='sat')?i.p*100:i.p/max*100}%"></i></span><span class="v">${i.val||Math.round(i.p*100)+'%'}</span></div>`).join('');
+  $('#c-ins').textContent=q.run(DATA).ins;
+}
+render();
+
+/* ---------- Tabla ---------- */
+let shown=10;
+function rowsFiltered(){const b=$('#f-barrio').value,q=$('#f-q').value.trim().toLowerCase();return DATA.filter(r=>(!b||r.barrio===b)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));}
+function drawTable(){
+  const rs=rowsFiltered();
+  $('#tbody').innerHTML=rs.slice(0,shown).map(r=>`<tr><td>${r.id}</td><td class="num">${r.edad}</td><td>${r.barrio}</td><td>${r.equipo}</td><td>${short(r.antig)}</td><td>${r.p[0]==='1'?'<span class="yes">Sí</span>':(r.p[0]==='0'?'No':'—')}</td><td class="num">${r.monto?fmt(r.monto):'—'}</td><td>${r.pago}</td><td>${r.com||''}</td></tr>`).join('')||'<tr><td colspan="9">No hay respuestas con ese filtro.</td></tr>';
+  $('#t-count').textContent=`Mostrando ${Math.min(shown,rs.length)} de ${rs.length} respuestas`;
+  $('#t-more').hidden=shown>=rs.length;
+}
+$('#t-more').onclick=()=>{shown+=10;drawTable()};
+$('#f-barrio').onchange=()=>{shown=10;drawTable()};
+$('#f-q').oninput=()=>{shown=10;drawTable()};
+
+const BARRIOS=['Siloé','Belén','Belisario Caicedo','Brisas de Mayo','Lleras Camargo','Pueblo Joven','La Sultana','Tierra Blanca','El Cortijo','Urb. Venezuela - Cañaveralejo'];
+fetch('data.json').then(r=>r.json()).then(d=>{
+  DATA=d;
+  const bs=[...new Set(d.map(r=>r.barrio))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('#f-barrio').insertAdjacentHTML('beforeend',bs.map(b=>`<option>${b}</option>`).join(''));
+  render();drawTable();
+}).catch(()=>{$('#tbody').innerHTML='<tr><td colspan="9">No se pudieron cargar las respuestas. Recarga la página.</td></tr>';});
+
+/* ---------- Contacto ---------- */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($('#'+b.dataset.copy).textContent)));
+$('#f-barr').innerHTML=BARRIOS.map(b=>`<option>${b}</option>`).join('');
+$('#f-svc').innerHTML=SVCS.map(s=>`<option>${s.name.replace(/«|»/g,'')}</option>`).join('');
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#f-name').value.trim()||'un vecino';
+  const t=`Hola, Siloé Tech. Soy ${n}, de ${$('#f-barr').value}. Me interesa: ${$('#f-svc').value} (${$('#f-mod').value.toLowerCase()}).${$('#f-msg').value.trim()?' Mi equipo: '+$('#f-msg').value.trim()+'.':''}`;
+  const o=$('#out');o.textContent=t;o.classList.add('show');
+  copyText(t);
+});
+})();
+</script>
+
+</body></html>
