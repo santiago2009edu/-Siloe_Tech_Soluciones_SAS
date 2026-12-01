@@ -331,7 +331,7 @@ footer b{color:var(--bone)}
       <div class="stat"><div class="n">3,2/5</div><div class="l">satisfacción con el técnico del barrio</div><div class="s">2,9/5 con familiares o amigos</div></div>
     </div>
     <p class="problem"><b>El problema:</b> salir de Siloé cuesta tiempo y dinero; quedarse implica reparar sin garantía.</p>
-    <p class="src">Fuentes: Alcaldía de Cali (2022); UNAL, Mora et al. (2017); encuesta sintética educativa (n=100, nov. 2026).</p>
+    <p class="src">Fuentes: Alcaldía de Cali (2022); encuesta sintética educativa (n=100, nov. 2026).</p>
   </div>
 </section>
 
@@ -558,11 +558,6 @@ footer b{color:var(--bone)}
     </div>
     <div class="budget">
       <div>
-        <p class="chart-title" style="margin-top:0">Presupuesto: $1.200.000</p>
-        <p class="chart-sub">Inversión de marketing por canal (COP)</p>
-        <div class="bars" id="b-bars"></div>
-      </div>
-      <div>
         <p class="chart-title" style="margin-top:0">Metas a 8 semanas</p>
         <p class="chart-sub">Supuestos editables</p>
         <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
@@ -677,10 +672,6 @@ function calc(){
 opts.addEventListener('change',calc);
 $('#q-rapido').checked=true; calc();
 $('#copy-quote').addEventListener('click',()=>copyText(calc.text));
-
-/* ---------- Presupuesto ---------- */
-const BUD=[['Referidos «Trae un vecino»',350000],['Instagram y TikTok',300000],['WhatsApp Business',150000],['Facebook',150000],['Taller «Cuida tu compu»',150000],['Volantes y carteles MIO Cable',100000]];
-$('#b-bars').innerHTML=BUD.map((b,i)=>`<div class="bar${i===0?' top':''}"><span class="lab">${b[0]}</span><span class="t"><i style="width:${b[1]/350000*100}%"></i></span><span class="v">${fmt(b[1]/1000)}k</span></div>`).join('');
 
 /* ---------- Explorador de datos ---------- */
 const SEGS=[['all','Todos'],['jov','Jóvenes (<26)'],['adu','Adultos (26–50)'],['may','Mayores de 50']];
